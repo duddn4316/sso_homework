@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ app_name }}</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#f4f6f8;color:#222}
+  header{background:{{ color }};color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center}
+  header h1{margin:0;font-size:20px} header a{color:#fff;text-decoration:none;margin-left:16px;font-size:14px;
+    border:1px solid rgba(255,255,255,.6);padding:6px 12px;border-radius:6px}
+  main{max-width:860px;margin:28px auto;padding:0 16px}
+  .card{background:#fff;border-radius:10px;padding:22px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .btn{display:inline-block;background:{{ color }};color:#fff;border:0;padding:10px 18px;border-radius:6px;font-size:15px;cursor:pointer;text-decoration:none}
+  .btn.sm{padding:5px 10px;font-size:13px;background:#888} .btn.danger{background:#c0392b}
+  input[type=text]{padding:10px;border:1px solid #ccc;border-radius:6px;width:70%;font-size:15px}
+  table.info td{padding:4px 12px 4px 0;font-size:14px} table.info td:first-child{color:#666;white-space:nowrap}
+  code{background:#eef;padding:2px 5px;border-radius:4px;word-break:break-all}
+  ul.list{list-style:none;padding:0;margin:16px 0 0} ul.list li{display:flex;justify-content:space-between;align-items:center;
+    padding:10px 0;border-bottom:1px solid #eee} .done{text-decoration:line-through;color:#999}
+  .badge{background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:12px;font-size:12px}
+  form.inline{display:inline;margin:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ app_name }}</h1>
+  <nav>
+    <a href="{{ other_url }}" target="_self">→ {{ other_name }}로 이동</a>
+    {% if user %}<a href="{{ url_for('logout') }}">로그아웃</a>{% endif %}
+  </nav>
+</header>
+<main>
+  {% if user %}
+  <div class="card">
+    <span class="badge">인증됨 (Keycloak SSO)</span>
+    <h3 style="margin:10px 0">{{ user.name }} 님, 환영합니다</h3>
+    <table class="info">
+      <tr><td>사용자 ID</td><td>{{ user.username }}</td></tr>
+      <tr><td>이메일</td><td>{{ user.email }}</td></tr>
+      <tr><td>Keycloak 세션 ID (sid)</td><td><code>{{ user.sid }}</code></td></tr>
+      <tr><td>이 서비스 로그인 시각</td><td>{{ user.login_at }}</td></tr>
+      <tr><td>ID 토큰 만료 시각</td><td>{{ user.exp }}</td></tr>
+    </table>
+    <p style="font-size:13px;color:#666;margin-bottom:0">※ 서비스 A와 B에서 <b>sid 값이 동일</b>하면 같은 Keycloak SSO 세션을 공유한다는 뜻입니다.</p>
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
